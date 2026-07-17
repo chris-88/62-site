@@ -5,9 +5,11 @@ import type { Database } from './database.types'
 // the publishable key is safe to ship in the public bundle.
 // PKCE flow keeps the magic-link redirect in the query string (?code=...), which
 // coexists cleanly with the app's hash router.
+// Fallbacks keep the client from throwing when env is absent (CI test, or local
+// dev without .env). Real values are baked in at build time from Actions secrets.
 export const supabase = createClient<Database>(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY,
+  import.meta.env.VITE_SUPABASE_URL ?? 'https://placeholder.supabase.co',
+  import.meta.env.VITE_SUPABASE_ANON_KEY ?? 'placeholder-anon-key',
   {
     auth: {
       flowType: 'pkce',
