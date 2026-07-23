@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
+import { ArrowRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { Markdown } from '@/components/Markdown'
-import { fetchPages } from '@/lib/pages'
+import { fetchPages, getReadingOrder } from '@/lib/pages'
 
 export default function WikiPageView() {
   const { slug } = useParams()
@@ -29,6 +30,10 @@ export default function WikiPageView() {
     )
   }
 
+  const ordered = getReadingOrder(pages ?? [])
+  const currentIndex = ordered.findIndex((p) => p.slug === page.slug)
+  const next = currentIndex >= 0 ? ordered[currentIndex + 1] : undefined
+
   return (
     <article>
       {page.draft && (
@@ -37,6 +42,22 @@ export default function WikiPageView() {
         </span>
       )}
       <Markdown>{page.markdown}</Markdown>
+      {next && (
+        <nav className="border-border mt-12 border-t pt-6">
+          <Link
+            to={`/wiki/${next.slug}`}
+            className="group flex items-center justify-between gap-4 no-underline"
+          >
+            <span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+              Next
+            </span>
+            <span className="text-brand flex items-center gap-1.5 font-medium">
+              {next.title}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </Link>
+        </nav>
+      )}
     </article>
   )
 }
