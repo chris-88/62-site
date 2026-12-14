@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>62 Lower letter</title>
+    <!--
+      Letterhead and letter template for post. Open this file in Chrome or Edge,
+      click into any highlighted field and type, then print to PDF or paper
+      (A4, margins "Default", scale 100%, "Background graphics" on).
+      The postal address in the sender block must be filled in before printing.
+      Wording to owners needs separate approval: the body here is sample text.
+    -->
+    <style>
+      @font-face {
+        font-family: 'Geist';
+        src: url('fonts/geist-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      :root {
+        --paper: #ffffff;
+        --ink: #211f1c;
+        --ink-soft: #46413e;
+        --muted: #645f5c;
+        --rule: #d9d5cf;
+        --field: #e7efe9;
+        --field-line: #3e6550;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: #e9e6e1;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+        color: var(--ink);
+        font-size: 10.5pt;
+        line-height: 1.5;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .help {
+        max-width: 210mm;
+        margin: 24px auto 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--ink-soft);
+      }
+
+      .help strong {
+        color: var(--ink);
+      }
+
+      .sheet {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        margin: 16px auto 32px;
+        padding: 20mm 22mm 0 25mm;
+        background: var(--paper);
+        box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+        overflow: hidden;
+      }
+
+      .head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12mm;
+      }
+
+      .wordmark {
+        display: block;
+        height: 8.5mm;
+        width: auto;
+        margin-top: 1mm;
+      }
+
+      .sender {
+        margin: 0;
+        font-style: normal;
+        font-size: 9pt;
+        line-height: 1.55;
+        color: var(--ink-soft);
+        text-align: right;
+      }
+
+      .sender .name {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* Recipient sits where a DL window envelope shows it. */
+      .recipient {
+        margin: 22mm 0 0;
+        min-height: 30mm;
+        font-style: normal;
+      }
+
+      .date {
+        margin: 10mm 0 0;
+      }
+
+      .body {
+        margin-top: 10mm;
+        max-width: 150mm;
+      }
+
+      .body p {
+        margin: 0 0 4.2mm;
+      }
+
+      .sample-label {
+        display: inline-block;
+        margin: 0 0 5mm;
+        padding: 0.8mm 2mm;
+        border: 0.3mm solid var(--ink);
+        font-size: 8pt;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+
+      .sample {
+        color: var(--ink-soft);
+      }
+
+      .signoff {
+        margin-top: 8mm;
+      }
+
+      .signature-space {
+        height: 18mm;
+      }
+
+      .foot {
+        position: absolute;
+        left: 25mm;
+        right: 22mm;
+        bottom: 14mm;
+        padding-top: 3mm;
+        border-top: 0.25mm solid var(--rule);
+        display: flex;
+        justify-content: space-between;
+        font-size: 8pt;
+        color: var(--muted);
+      }
+
+      /* Fields to fill in. Highlighted on screen and in print, so a letter
+         that still has one cannot be mistaken for a finished one. */
+      [data-field] {
+        background: var(--field);
+        border-bottom: 0.3mm dashed var(--field-line);
+        padding: 0 0.6mm;
+        outline: none;
+      }
+
+      [data-field]:focus {
+        background: #d5e3da;
+      }
+
+      [data-field].filled {
+        background: none;
+        border-bottom: 0;
+        padding: 0;
+      }
+
+      /* Shown inside the brand sheet: the page alone. */
+      html.preview {
+        background: #ffffff;
+      }
+
+      html.preview .help {
+        display: none;
+      }
+
+      html.preview .sheet {
+        margin: 0;
+        box-shadow: none;
+      }
+
+      @media print {
+        html {
+          background: none;
+        }
+
+        .help {
+          display: none;
+        }
+
+        .sheet {
+          margin: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <p class="help">
+      <strong>How to use:</strong> click any highlighted field and type over it. Fill in the
+      <strong>postal address</strong> before printing: a letter needs a return address. Then print
+      (Ctrl+P), A4, scale 100%, background graphics on. Fields you have filled lose their highlight.
+      The body is sample text; outreach wording needs separate approval.
+    </p>
+
+    <article class="sheet">
+      <header class="head">
+        <img class="wordmark" src="wordmark-charcoal.svg" alt="62 Lower" />
+        <address class="sender">
+          <span class="name">Chris Quinn</span><br />
+          62 Lower<br />
+          <span data-field contenteditable="true">Postal address: fill in before printing</span
+          ><br />
+          chris@62lower.ie<br />
+          62lower.ie
+        </address>
+      </header>
+
+      <address class="recipient">
+        <span data-field contenteditable="true">Recipient name</span><br />
+        <span data-field contenteditable="true">Business name</span><br />
+        <span data-field contenteditable="true">Address line 1</span><br />
+        <span data-field contenteditable="true">Town</span><br />
+        <span data-field contenteditable="true">County and Eircode</span>
+      </address>
+
+      <p class="date"><span data-field contenteditable="true" id="date">Date</span></p>
+
+      <div class="body">
+        <p>Dear <span data-field contenteditable="true">name</span>,</p>
+        <p class="sample-label">SAMPLE TEXT, NOT FOR SENDING</p>
+        <div class="sample" contenteditable="true">
+          <p>
+            SAMPLE TEXT, NOT FOR SENDING. This paragraph only shows how a body paragraph sits on the
+            page: its measure, its line spacing and the space after it. Replace it with approved
+            wording before any letter goes out.
+          </p>
+          <p>
+            SAMPLE TEXT, NOT FOR SENDING. A second paragraph of about the same length, so the
+            spacing between paragraphs can be judged. Keep letters to one page and to short, plain
+            sentences.
+          </p>
+          <p>
+            SAMPLE TEXT, NOT FOR SENDING. A short closing paragraph sits here, above the sign-off.
+          </p>
+        </div>
+
+        <div class="signoff">
+          <p>Yours sincerely,</p>
+          <div class="signature-space" aria-hidden="true"></div>
+          <p>Chris Quinn<br />62 Lower</p>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <span>62 Lower</span>
+        <span>chris@62lower.ie &nbsp;&middot;&nbsp; 62lower.ie</span>
+      </footer>
+    </article>
+
+    <script>
+      // Today's date, written the Irish way, and fields lose their highlight
+      // once someone has typed in them.
+      if (location.hash === '#preview') document.documentElement.classList.add('preview')
+      const date = document.getElementById('date')
+      date.textContent = new Date().toLocaleDateString('en-IE', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      })
+      date.classList.add('filled')
+      for (const field of document.querySelectorAll('[data-field]')) {
+        const start = field.textContent
+        field.addEventListener('input', () => {
+          field.classList.toggle(
+            'filled',
+            field.textContent.trim() !== '' && field.textContent !== start,
+          )
+        })
+      }
+    </script>
+  </body>
+</html>

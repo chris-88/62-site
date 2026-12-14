@@ -58,6 +58,15 @@ describe('the page', () => {
     }
   })
 
+  it('names the site in the header, though the wordmark is drawn', () => {
+    render(<App />)
+    const header = screen.getByRole('banner')
+    expect(within(header).getByRole('link', { name: site.wordmark })).toHaveAttribute(
+      'href',
+      '#top',
+    )
+  })
+
   it('sends the header button to the contact section', () => {
     render(<App />)
     const header = screen.getByRole('banner')

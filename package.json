@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "brand": "node scripts/brand/build.mjs && node scripts/brand/render.mjs && prettier --write --log-level warn src/components/wordmark-paths.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
@@ -34,6 +35,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
+    "fontkit": "^2.0.4",
     "jsdom": "^31.3.0",
     "oxlint": "^1.98.0",
     "prettier": "^3.10.3",
@@ -41,6 +43,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wawoff2": "^2.0.1"
   }
 }
