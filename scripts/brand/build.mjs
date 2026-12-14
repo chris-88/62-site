@@ -130,6 +130,7 @@ async function main() {
     'wordmark-charcoal-on-paper.svg': padded(paper, charcoal),
     'wordmark-paper-on-charcoal.svg': padded(charcoal, paper),
     'wordmark-charcoal.svg': tight(charcoal),
+    'wordmark-paper.svg': tight(paper),
     'wordmark-mono.svg': tight('#000'),
     'mark-charcoal-on-paper.svg': tile(paper, charcoal),
     'mark-paper-on-charcoal.svg': tile(charcoal, paper),

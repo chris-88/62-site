@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>62 Lower brand</title>
+    <link rel="icon" href="mark-paper-on-charcoal.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: 'Geist';
+        src: url('fonts/geist-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+      }
+
+      :root {
+        --paper: #f9f6f2;
+        --ink: #211f1c;
+        --ink-soft: #46413e;
+        --muted: #645f5c;
+        --rule: #d9d5cf;
+        --sage: #3e6550;
+        --panel: #ffffff;
+        --charcoal: #211f1c;
+        --on-charcoal: #f9f6f2;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #171614;
+          --ink: #edebe7;
+          --ink-soft: #cac7c2;
+          --muted: #a4a19c;
+          --rule: #353230;
+          --sage: #96c0a8;
+          --panel: #211f1c;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      main {
+        max-width: 64rem;
+        margin: 0 auto;
+        padding: 48px 16px 80px;
+      }
+
+      @media (min-width: 40rem) {
+        main {
+          padding: 72px 40px 96px;
+        }
+      }
+
+      header .wordmark {
+        height: 40px;
+        width: auto;
+        display: block;
+      }
+
+      .lede {
+        max-width: 38rem;
+        margin: 24px 0 0;
+        color: var(--ink-soft);
+        font-size: 18px;
+      }
+
+      section {
+        margin-top: 64px;
+        padding-top: 28px;
+        border-top: 1px solid var(--rule);
+      }
+
+      h2 {
+        margin: 0 0 6px;
+        font-size: 24px;
+        line-height: 1.2;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      h3 {
+        margin: 0 0 8px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      p {
+        margin: 0 0 12px;
+        max-width: 40rem;
+      }
+
+      .note {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        margin-top: 20px;
+      }
+
+      .tile {
+        border: 1px solid var(--rule);
+        padding: 16px;
+        background: var(--panel);
+      }
+
+      .stage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 140px;
+        margin-bottom: 12px;
+      }
+
+      .stage.on-paper {
+        background: #f9f6f2;
+      }
+
+      .stage.on-charcoal {
+        background: #211f1c;
+      }
+
+      .stage.on-white {
+        background: #ffffff;
+      }
+
+      .stage img {
+        display: block;
+      }
+
+      .clear {
+        position: relative;
+        outline: 1px dashed #3e6550;
+      }
+
+      .clear img {
+        height: 56px;
+        width: auto;
+      }
+
+      .sizes {
+        display: flex;
+        align-items: end;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: 16px;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 8px 10px 8px 0;
+        border-bottom: 1px solid var(--rule);
+        white-space: nowrap;
+      }
+
+      th {
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+
+      .chip {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        vertical-align: -4px;
+        margin-right: 8px;
+        border: 1px solid var(--rule);
+      }
+
+      .fail {
+        color: var(--muted);
+      }
+
+      .scale p {
+        margin: 0 0 4px;
+        max-width: none;
+      }
+
+      .scale .spec {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 18px;
+      }
+
+      .voice {
+        display: grid;
+        gap: 0;
+        margin-top: 16px;
+      }
+
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 6px 24px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      @media (min-width: 40rem) {
+        .pair {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .pair p {
+        margin: 0;
+      }
+
+      .do::before,
+      .dont::before {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        margin-bottom: 2px;
+      }
+
+      .do::before {
+        content: 'DO';
+        color: var(--sage);
+      }
+
+      .dont::before {
+        content: 'DON\2019T';
+        color: var(--muted);
+      }
+
+      .dont {
+        color: var(--ink-soft);
+      }
+
+      .sig-stage {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 20px 24px;
+        background: #ffffff;
+        border: 1px solid var(--rule);
+      }
+
+      .letter-preview {
+        display: block;
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+        margin-top: 8px;
+        border: 1px solid var(--rule);
+      }
+
+      a {
+        color: inherit;
+        text-underline-offset: 0.2em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <picture>
+          <source srcset="wordmark-paper.svg" media="(prefers-color-scheme: dark)" />
+          <img class="wordmark" src="wordmark-charcoal.svg" alt="62 Lower" />
+        </picture>
+        <p class="lede">
+          The brand for 62 Lower. It should read like a well-set letter from a serious, modest firm:
+          warm paper, charcoal ink, one sage accent, Geist, and nothing else. Every file named here
+          is in this folder; <a href="README.md">README.md</a> says when to use each.
+        </p>
+      </header>
+
+      <section aria-labelledby="mark-h">
+        <h2 id="mark-h">Wordmark and mark</h2>
+        <p>
+          “62 Lower” in Geist, sentence case, with a short rule under the numerals, the way a house
+          number sits over a door. The mark is the numerals and the rule alone, for small spaces:
+          favicon, avatar, app icon. Both are drawn as outlines, so they need no font.
+        </p>
+        <div class="grid">
+          <div class="tile">
+            <div class="stage on-paper">
+              <img src="wordmark-charcoal.svg" alt="Wordmark, charcoal on paper" height="44" />
+            </div>
+            <h3>Charcoal on paper</h3>
+            <p class="note">The default. Site header, letterhead, documents.</p>
+          </div>
+          <div class="tile">
+            <div class="stage on-charcoal">
+              <img
+                src="wordmark-paper-on-charcoal.svg"
+                alt="Wordmark, paper on charcoal"
+                height="88"
+              />
+            </div>
+            <h3>Paper on charcoal</h3>
+            <p class="note">Dark backgrounds only. Never on a photograph.</p>
+          </div>
+          <div class="tile">
+            <div class="stage on-white">
+              <img src="wordmark-mono.svg" alt="Wordmark, single colour" height="44" />
+            </div>
+            <h3>Single colour</h3>
+            <p class="note">Black, for fax, stamps, one-colour print. Recolour to one ink only.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="tile">
+            <div class="stage on-paper sizes">
+              <img src="mark-charcoal-on-paper.svg" alt="Mark, charcoal on paper" width="96" />
+              <img src="mark-charcoal-on-paper.svg" alt="" width="32" />
+              <img src="mark-charcoal-on-paper.svg" alt="" width="16" />
+            </div>
+            <h3>Mark, charcoal on paper</h3>
+          </div>
+          <div class="tile">
+            <div class="stage on-charcoal sizes">
+              <img src="mark-paper-on-charcoal.svg" alt="Mark, paper on charcoal" width="96" />
+              <img src="mark-paper-on-charcoal.svg" alt="" width="32" />
+              <img src="mark-paper-on-charcoal.svg" alt="" width="16" />
+            </div>
+            <h3>Mark, paper on charcoal</h3>
+            <p class="note">The favicon. Holds up on light and dark browser tabs.</p>
+          </div>
+          <div class="tile">
+            <div class="stage on-white sizes">
+              <img src="mark-mono.svg" alt="Mark, single colour" width="96" />
+              <img src="mark-mono.svg" alt="" width="32" />
+              <img src="mark-mono.svg" alt="" width="16" />
+            </div>
+            <h3>Mark, single colour</h3>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="tile">
+            <div class="stage on-paper">
+              <div class="clear" style="padding: 32px">
+                <img src="wordmark-charcoal.svg" alt="Wordmark with its clear space marked" />
+              </div>
+            </div>
+            <h3>Clear space</h3>
+            <p class="note">
+              Keep the height of the “o” clear on every side (the dashed line). The padded files,
+              *-on-paper and *-on-charcoal, already include it.
+            </p>
+          </div>
+          <div class="tile">
+            <h3>Minimum sizes</h3>
+            <p class="note">
+              Wordmark: 80px wide on screen, 25mm wide in print. Below that, use the mark.<br />
+              Mark: 16px on screen, 6mm in print.<br />
+              Neither relies on colour: the rule under 62 is a shape, so a single-colour or
+              greyscale print loses nothing.
+            </p>
+            <h3>Do not</h3>
+            <p class="note">
+              Stretch, outline, shadow, rotate, set in another face, recolour the rule alone, put on
+              a photograph, or add a strapline lock-up. Sage is not a logo colour.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="colour-h">
+        <h2 id="colour-h">Colour</h2>
+        <p>
+          The site's tokens from <code>src/index.css</code>, as hex. Contrast is the WCAG ratio;
+          text needs 4.5:1. Rule is for lines only, never text.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Light</th>
+                <th>On paper</th>
+                <th>On charcoal</th>
+                <th>Dark</th>
+                <th>On dark paper</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>paper</td>
+                <td><span class="chip" style="background: #f9f6f2"></span>#f9f6f2</td>
+                <td class="fail">1.00</td>
+                <td>15.26</td>
+                <td><span class="chip" style="background: #171614"></span>#171614</td>
+                <td class="fail">1.00</td>
+              </tr>
+              <tr>
+                <td>ink (charcoal)</td>
+                <td><span class="chip" style="background: #211f1c"></span>#211f1c</td>
+                <td>15.26</td>
+                <td class="fail">1.00</td>
+                <td><span class="chip" style="background: #edebe7"></span>#edebe7</td>
+                <td>15.19</td>
+              </tr>
+              <tr>
+                <td>ink-soft</td>
+                <td><span class="chip" style="background: #46413e"></span>#46413e</td>
+                <td>9.34</td>
+                <td class="fail">1.63</td>
+                <td><span class="chip" style="background: #cac7c2"></span>#cac7c2</td>
+                <td>10.73</td>
+              </tr>
+              <tr>
+                <td>muted</td>
+                <td><span class="chip" style="background: #645f5c"></span>#645f5c</td>
+                <td>5.85</td>
+                <td class="fail">2.61</td>
+                <td><span class="chip" style="background: #a4a19c"></span>#a4a19c</td>
+                <td>7.02</td>
+              </tr>
+              <tr>
+                <td>sage</td>
+                <td><span class="chip" style="background: #3e6550"></span>#3e6550</td>
+                <td>6.13</td>
+                <td class="fail">2.49</td>
+                <td><span class="chip" style="background: #96c0a8"></span>#96c0a8</td>
+                <td>8.96</td>
+              </tr>
+              <tr>
+                <td>sage-strong</td>
+                <td><span class="chip" style="background: #2b513d"></span>#2b513d</td>
+                <td>8.30</td>
+                <td class="fail">1.84</td>
+                <td><span class="chip" style="background: #afd5bf"></span>#afd5bf</td>
+                <td>11.27</td>
+              </tr>
+              <tr>
+                <td>rule</td>
+                <td><span class="chip" style="background: #d9d5cf"></span>#d9d5cf</td>
+                <td class="fail">1.36</td>
+                <td>11.25</td>
+                <td><span class="chip" style="background: #353230"></span>#353230</td>
+                <td class="fail">1.42</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top: 12px">
+          Greyed figures are below 4.5:1: do not set text in that pairing. Sage is for the main
+          action and small marks, never large areas.
+        </p>
+      </section>
+
+      <section aria-labelledby="type-h">
+        <h2 id="type-h">Type</h2>
+        <p>
+          Geist, self-hosted, one family. Semibold for headings, regular for text, medium for
+          buttons. Sentence case everywhere. In email, where web fonts do not travel, Arial.
+        </p>
+        <div class="scale" style="margin-top: 20px">
+          <p style="font-size: 56px; line-height: 1.06; font-weight: 600; letter-spacing: -0.03em">
+            A good next chapter.
+          </p>
+          <p class="spec">Display: 64 / 56 / 38px, semibold, −0.03em, line height 1.06</p>
+          <p style="font-size: 36px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em">
+            Straight answers.
+          </p>
+          <p class="spec">Heading: 36 / 28px, semibold, −0.02em</p>
+          <p style="font-size: 21px; line-height: 1.6; color: var(--ink-soft)">
+            Plain terms you can show to your solicitor and your accountant.
+          </p>
+          <p class="spec">Lede: 21 / 19px, regular, ink-soft</p>
+          <p style="font-size: 18px; line-height: 1.65">
+            Based on the real numbers, looked at properly with your accountant.
+          </p>
+          <p class="spec">Body: 18px laptop, 17px phone, line height 1.65. Letter: 10.5pt.</p>
+          <p style="font-size: 15px; font-weight: 500; color: var(--sage)">
+            For owners of established Irish businesses
+          </p>
+          <p class="spec">Eyebrow and small: 15 / 14px, medium; sage only for the eyebrow</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="voice-h">
+        <h2 id="voice-h">Voice</h2>
+        <p>
+          Irish English, plain words, short sentences. Straight with people who have been
+          cold-called before. The “do” lines are the site's own wording.
+        </p>
+        <div class="voice">
+          <div class="pair">
+            <p class="do">62 Lower is new and has not bought a business yet.</p>
+            <p class="dont">Imply a track record: “our proven approach to acquisitions”.</p>
+          </div>
+          <div class="pair">
+            <p class="do">
+              Some owners are thinking two or three years ahead. That is a good time to talk.
+            </p>
+            <p class="dont">Press, or play on age or health: “Don't leave it too late.”</p>
+          </div>
+          <div class="pair">
+            <p class="do">Plain terms you can show to your solicitor and your accountant.</p>
+            <p class="dont">Stand in for their own advice: “We'll take care of everything.”</p>
+          </div>
+          <div class="pair">
+            <p class="do">A fair price, set out plainly.</p>
+            <p class="dont">
+              Use superlatives or jargon: “the best exit solution to unlock your journey”.
+            </p>
+          </div>
+          <div class="pair">
+            <p class="do">In confidence. No obligation. No valuation by form.</p>
+            <p class="dont">
+              Promise a figure or a price: “Find out what your business is worth today.”
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="sig-h">
+        <h2 id="sig-h">Email signature</h2>
+        <p>
+          Name, firm, email and site. No phone, no postal address, no company details until they
+          exist. <a href="email-signature.html">email-signature.html</a> has the Gmail steps;
+          <a href="email-signature.txt">email-signature.txt</a> is the plain version. Set in Arial,
+          because web fonts do not travel in email.
+        </p>
+        <div class="sig-stage">
+          <table
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            role="presentation"
+            style="
+              border-collapse: collapse;
+              font-family: Arial, Helvetica, sans-serif;
+              color: #211f1c;
+            "
+          >
+            <tr>
+              <td style="padding: 0 0 2px 0; font-size: 14px; line-height: 20px; font-weight: bold">
+                Chris Quinn
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0 0 8px 0; font-size: 14px; line-height: 20px">62 Lower</td>
+            </tr>
+            <tr>
+              <td
+                style="
+                  padding: 8px 0 0 0;
+                  border-top: 1px solid #d9d5cf;
+                  font-size: 13px;
+                  line-height: 20px;
+                  color: #46413e;
+                "
+              >
+                chris@62lower.ie&nbsp;&nbsp;&middot;&nbsp;&nbsp;62lower.ie
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="letter-h">
+        <h2 id="letter-h">Letterhead</h2>
+        <p>
+          A4, for post. Open <a href="letter.html">letter.html</a> in Chrome, type into the
+          highlighted fields, add the postal address, and print to PDF or paper.
+          <a href="letter-sample.pdf">letter-sample.pdf</a> shows the result. The body is sample
+          text: wording to owners needs separate approval.
+        </p>
+        <img
+          class="letter-preview"
+          src="letter-preview.png"
+          alt="The sample letter: wordmark and sender block at the top, recipient, date, sample body, sign-off and a footer line."
+          width="794"
+          height="1123"
+        />
+      </section>
+    </main>
+  </body>
+</html>
