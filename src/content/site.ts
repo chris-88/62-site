@@ -72,7 +72,7 @@ export const site: SiteContent = {
   hero: {
     eyebrow: 'For owners of established Irish businesses',
     heading: 'A good next chapter for the business you built.',
-    text: '62 Lower is a new Irish company, set up to buy established businesses from owners who are ready to step back, and to keep them running: the same name over the door, the same people, the same customers.',
+    text: '62 Lower is a new Irish business, being set up to buy established businesses from owners who are ready to step back, and to keep them running: the same name over the door, the same people, the same customers.',
     primary: { label: 'Start a conversation', href: '#contact' },
     secondary: { label: 'How it works', href: '#how-it-works' },
     note: 'In confidence. No obligation. No valuation by form.',
@@ -183,8 +183,8 @@ export const site: SiteContent = {
   },
 
   footer: {
-    company: '62 Lower Holdings Limited.',
-    registered: 'Registered in Ireland.',
+    company: '62 Lower.',
+    registered: 'Dublin, Ireland.',
     companyNumberLabel: 'Company number',
     registeredOfficeLabel: 'Registered office',
     privacy: 'This site uses no cookies and collects nothing about you.',
