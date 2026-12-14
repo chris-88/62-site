@@ -10,4 +10,6 @@ export interface SiteConfig {
   registeredOffice?: string
 }
 
-export const siteConfig: SiteConfig = {}
+export const siteConfig: SiteConfig = {
+  email: 'contact@62lower.ie',
+}

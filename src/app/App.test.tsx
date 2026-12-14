@@ -116,9 +116,13 @@ describe('contact details', () => {
     expect(within(contact).queryByRole('link')).toBeNull()
   })
 
-  it('ships with no details set', () => {
+  it('ships with the contact address for owners', () => {
     render(<App />)
-    expect(screen.getByText(site.contact.fallback)).toBeInTheDocument()
+    const contact = screen.getByRole('region', { name: site.contact.heading })
+    expect(within(contact).getByRole('link', { name: 'contact@62lower.ie' })).toHaveAttribute(
+      'href',
+      'mailto:contact@62lower.ie',
+    )
   })
 
   it('shows the email and phone when they are set', () => {
