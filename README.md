@@ -1,52 +1,44 @@
 # 62-site
 
-The public site and gated family wiki for 62 Lower Holdings, served at **62lower.ie**.
+The public website for 62 Lower, served at **62lower.ie**. One static page for owners of established Irish businesses: who 62 Lower is, what it offers, how a conversation would go, and straight answers to the usual questions. No backend, no form, no cookies, no tracking, no third-party scripts or fonts.
 
-Stack: Vite + React + TypeScript, Tailwind 4, shadcn (base-nova), Supabase auth, deployed to GitHub Pages. Same toolchain as `return-to-play`.
+The page carries `noindex, nofollow` until it is ready to be found.
+
+## Stack
+
+Vite, React and TypeScript (strict), Tailwind CSS 4, Geist (self-hosted). Vitest and Testing Library for unit tests, Playwright for the smoke test, oxlint and Prettier. Node 24 (`.nvmrc`). Deployed to GitHub Pages by GitHub Actions on every push to `main`.
 
 ## Run it
 
 ```bash
+nvm use
 npm install
-npm run dev        # http://localhost:5173
+npm run dev          # http://localhost:5173
 ```
 
-The local `.env` ships with placeholder Supabase values and `VITE_AUTH_DISABLED=true`, so the gated wiki is fully viewable without a backend. See the auth note below.
+## Commands
 
-Other scripts: `npm run build`, `npm run typecheck`, `npm run lint`, `npm run format`, `npm run test`.
+```bash
+npm run typecheck    # tsc -b, strict
+npm run lint         # oxlint, warnings fail
+npm run format       # prettier --write
+npm run format:check
+npm test             # vitest
+npm run build        # typecheck, then build to dist/
+npm run preview      # serve dist/ on :4173
+npm run test:e2e     # Playwright smoke test against the built site (build first)
+```
 
-## What's here
+## Changing the words
 
-- **Public landing** (`/`): motto, wordmark, one restrained line, a way in. Leaks nothing. `src/pages/LandingPage.tsx`.
-- **Sign in** (`/sign-in`): Supabase email/password. `src/pages/SignInPage.tsx`.
-- **Gated wiki** (`/wiki/*`): sidebar sections and markdown pages, behind `RequireAuth`. `src/pages/wiki/`.
+All the wording is in **`src/content/site.ts`**. Layout never holds copy, so a wording change is an edit to that file only. Read the copy rules in `CLAUDE.md` first.
 
-## Editing the content
+Contact and company details are in **`src/content/config.ts`**: `email`, `phone`, `companyNumber` and `registeredOffice`, all optional. Anything unset is not shown; with no email or phone the contact section says "Contact details will be here shortly."
 
-All wiki content is **placeholder** and lives in one file: **`src/content/pages.ts`**. Edit the `markdown` fields and the `sections`/`pages` lists to shape it. The dev server hot-reloads.
+## Changing the look
 
-The app only reads content through `src/lib/pages.ts`. That indirection is deliberate: later, content moves to the `62-pages` repo and the Supabase `pages` table, and only `src/lib/pages.ts` changes. Nothing else in the app touches the content source.
+Colours are tokens at the top of **`src/index.css`**: paper, ink, muted, rule and one sage accent, with a dark set that follows the device. Keep text at 4.5:1 contrast or better in both themes.
 
-## Tuning the look
+## Deploying
 
-Everything keys off tokens in **`src/index.css`**. The two you'll actually touch:
-
-- `--brand` (in the `.dark` block): the sage green accent.
-- `--background` (in the `.dark` block): the charcoal. Raise/lower the first oklch number for lighter/darker.
-
-The site is dark-first (`index.html` sets `class="dark"`).
-
-## Auth: the dev bypass
-
-`RequireAuth` honours `VITE_AUTH_DISABLED=true` and lets anyone through. This is for local skeleton work only. The deploy workflow never sets it, so **production always gates**. Remove the flag from your `.env` the moment real content exists.
-
-Note: `authenticated` is not `authorized`. Before real content goes in, Supabase must be invite-only (open signup disabled) or gated by an allowlist, or any stranger who signs up gets in. See the vault's `site-architecture` note.
-
-## Deploy
-
-`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on push to `main`. It needs two repo secrets:
-
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY` (anon key only, never the service_role key)
-
-`public/CNAME` holds `62lower.ie` and is copied into the build.
+Push to `main`. `.github/workflows/deploy.yml` runs typecheck, lint, format check, tests, the build and the smoke test, then publishes `dist/` to GitHub Pages. `public/CNAME` holds the custom domain and must stay `62lower.ie`. No environment variables or secrets are needed.
