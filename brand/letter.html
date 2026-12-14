@@ -176,6 +176,20 @@
         padding: 0;
       }
 
+      /* Shown inside the brand sheet: the page alone. */
+      html.preview {
+        background: #ffffff;
+      }
+
+      html.preview .help {
+        display: none;
+      }
+
+      html.preview .sheet {
+        margin: 0;
+        box-shadow: none;
+      }
+
       @media print {
         html {
           background: none;
@@ -258,6 +272,7 @@
     <script>
       // Today's date, written the Irish way, and fields lose their highlight
       // once someone has typed in them.
+      if (location.hash === '#preview') document.documentElement.classList.add('preview')
       const date = document.getElementById('date')
       date.textContent = new Date().toLocaleDateString('en-IE', {
         day: 'numeric',

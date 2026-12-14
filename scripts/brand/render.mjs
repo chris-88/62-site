@@ -4,7 +4,7 @@
 //   node scripts/brand/render.mjs    (or: npm run brand, after build.mjs)
 //
 // Writes public/favicon-32.png, public/apple-touch-icon.png, public/og.png and
-// brand/letter-sample.pdf. Needs `npx playwright install chromium` once.
+// brand/letter-sample.pdf with brand/letter-preview.png. Needs `npx playwright install chromium` once.
 
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -62,6 +62,9 @@ p { font-size: 26px; color: ${MUTED}; border-top: 1.5px solid #d9d5cf; padding-t
   const page = await browser.newPage()
   await page.goto(pathToFileURL(brand('letter.html')).href)
   await page.evaluate(() => document.fonts.ready)
+  // A picture of the page for the brand sheet.
+  await page.setViewportSize({ width: 900, height: 1200 })
+  await page.locator('.sheet').screenshot({ path: brand('letter-preview.png') })
   await page.pdf({
     path: brand('letter-sample.pdf'),
     preferCSSPageSize: true,
@@ -71,4 +74,6 @@ p { font-size: 26px; color: ${MUTED}; border-top: 1.5px solid #d9d5cf; padding-t
 }
 
 await browser.close()
-console.log('rendered favicon-32.png, apple-touch-icon.png, og.png, letter-sample.pdf')
+console.log(
+  'rendered favicon-32.png, apple-touch-icon.png, og.png, letter-sample.pdf, letter-preview.png',
+)
