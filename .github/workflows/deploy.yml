@@ -46,10 +46,6 @@ jobs:
         run: npm run test
 
       - name: Build
-        env:
-          # Baked into the public bundle at build time. Anon key only — never service_role.
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
 
       - name: Configure Pages

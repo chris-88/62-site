@@ -37,9 +37,5 @@ jobs:
       - name: Test (with coverage)
         run: npm run test:coverage
 
-      # Build with placeholder env so a missing secret can't mask a broken build.
       - name: Build
-        env:
-          VITE_SUPABASE_URL: https://example.supabase.co
-          VITE_SUPABASE_ANON_KEY: ci-placeholder-anon-key
         run: npm run build
