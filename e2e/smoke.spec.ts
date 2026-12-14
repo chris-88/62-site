@@ -10,6 +10,40 @@ test.describe('the built site', () => {
     )
   })
 
+  test('names the site in the header', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('banner').getByRole('link', { name: '62 Lower' })).toBeVisible()
+  })
+
+  test('tells link previews what to show, and serves the images', async ({ page, request }) => {
+    await page.goto('/')
+    const meta = (selector: string) => page.locator(`meta[${selector}]`).first()
+    await expect(meta('property="og:title"')).toHaveAttribute('content', '62 Lower')
+    await expect(meta('property="og:description"')).toHaveAttribute(
+      'content',
+      /A good next chapter for the business you built\./,
+    )
+    await expect(meta('property="og:image"')).toHaveAttribute(
+      'content',
+      'https://62lower.ie/og.png',
+    )
+    await expect(meta('property="og:url"')).toHaveAttribute('content', 'https://62lower.ie/')
+    await expect(meta('name="twitter:card"')).toHaveAttribute('content', 'summary_large_image')
+    await expect(page.locator('meta[name="theme-color"]')).toHaveCount(2)
+
+    for (const path of ['/og.png', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png']) {
+      const response = await request.get(path)
+      expect(response.status(), path).toBe(200)
+    }
+    for (const selector of ['link[rel="icon"]', 'link[rel="apple-touch-icon"]']) {
+      for (const href of await page
+        .locator(selector)
+        .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))) {
+        expect((await request.get(href)).status(), href).toBe(200)
+      }
+    }
+  })
+
   test('has no sideways scroll', async ({ page }) => {
     await page.goto('/')
     const { scrollWidth, clientWidth } = await page.evaluate(() => ({
