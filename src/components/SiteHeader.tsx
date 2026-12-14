@@ -1,15 +1,13 @@
 import type { SiteContent } from '@/content/site'
 import { Column, button } from './ui'
+import { Wordmark } from './Wordmark'
 
 export function SiteHeader({ wordmark, nav }: { wordmark: string; nav: SiteContent['nav'] }) {
   return (
     <header>
       <Column className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-4 pb-2 sm:pt-6">
-        <a
-          href="#top"
-          className="inline-flex min-h-11 items-center text-[0.9375rem] font-bold tracking-[0.16em] uppercase"
-        >
-          {wordmark}
+        <a href="#top" aria-label={wordmark} className="inline-flex min-h-11 items-center">
+          <Wordmark className="h-[1.375rem] w-auto sm:h-6" />
         </a>
 
         <nav
