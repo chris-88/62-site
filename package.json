@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit --project tsconfig.app.json",
+    "typecheck": "tsc -b",
     "lint": "oxlint src/",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
